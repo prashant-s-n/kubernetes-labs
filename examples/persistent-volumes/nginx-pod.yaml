@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: nginx-pod
+spec:
+  containers:
+  - image: nginx:alpine
+    name: nginx
+    volumeMounts:
+      - name: data
+        mountPath: "/data/app/config"
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: pvc
