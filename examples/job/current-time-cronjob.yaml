@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: current-date-cronjob
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    metadata:
+      name: current-date-cronjob
+    spec:
+      template:
+        spec:
+          containers:
+            - name: current-date
+              image: nginx:alpine
+              command: ["/bin/sh", "-c", "echo 'Current date: $(date)'"]
+          restartPolicy: OnFailure

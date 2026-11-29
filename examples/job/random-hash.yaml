@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: random-hash-job
+spec:
+  completions: 5
+  parallelism: 1
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - image: nginx:alpine
+          name: random-hash
+          command: ["/bin/sh", "-c", "echo $RANDOM | base64 | head -c 20;"]
