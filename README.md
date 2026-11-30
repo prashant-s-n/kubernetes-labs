@@ -26,6 +26,7 @@ All examples are in the `examples` folder.
 | `roles/` | Roles and access control |
 | `job/` | Jobs and CronJobs |
 | `statefulsets/` | StatefulSets and headless services |
+| `scheduling-policies/` | Node selectors and node affinity |
 
 ## Usage
 

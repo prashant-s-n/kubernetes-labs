@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-with-ssd
+spec:
+  containers:
+  - image: nginx
+    name: nginx
+  nodeSelector:
+    disktype: ssd
