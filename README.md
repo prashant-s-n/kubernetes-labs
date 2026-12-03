@@ -28,6 +28,7 @@ All examples are in the `examples` folder.
 | `statefulsets/` | StatefulSets and headless services |
 | `scheduling-policies/` | Node selectors and node affinity |
 | `network-policies/` | Network policies (allowing ingress between namespaces) |
+| `cluster-level-rbac/` | ClusterRoles and binding them to a service account |
 
 Network policy examples need a network plugin that enforces them, such as Calico or Cilium. Without one, the policies are accepted but have no effect.
 
