@@ -29,8 +29,11 @@ All examples are in the `examples` folder.
 | `scheduling-policies/` | Node selectors and node affinity |
 | `network-policies/` | Network policies (allowing ingress between namespaces) |
 | `cluster-level-rbac/` | ClusterRoles and binding them to a service account |
+| `observability/` | Monitoring, logging and tracing a Deployment (see its README for commands) |
 
 Network policy examples need a network plugin that enforces them, such as Calico or Cilium. Without one, the policies are accepted but have no effect.
+
+The observability examples need metrics-server for `kubectl top`. On Minikube, run `minikube addons enable metrics-server`.
 
 ## Usage
 
