@@ -30,6 +30,7 @@ All examples are in the `examples` folder.
 | `network-policies/` | Network policies (allowing ingress between namespaces) |
 | `cluster-level-rbac/` | ClusterRoles and binding them to a service account |
 | `observability/` | Monitoring, logging and tracing a Deployment (see its README for commands) |
+| `security-context/` | Security contexts (run as user and group, fsGroup, blocking privilege escalation) |
 
 Network policy examples need a network plugin that enforces them, such as Calico or Cilium. Without one, the policies are accepted but have no effect.
 

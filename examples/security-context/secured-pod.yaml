@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secured-pod
+spec:
+  securityContext:
+    fsGroup: 3000
+  volumes:
+  - name: data-volume
+    emptyDir: {}
+  containers:
+  - image: nginx:alpine
+    name: secured-container
+    volumeMounts:
+    - name: data-volume
+      mountPath: /data/app
