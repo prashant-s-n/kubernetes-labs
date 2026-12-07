@@ -31,10 +31,13 @@ All examples are in the `examples` folder.
 | `cluster-level-rbac/` | ClusterRoles and binding them to a service account |
 | `observability/` | Monitoring, logging and tracing a Deployment (see its README for commands) |
 | `security-context/` | Security contexts (run as user and group, fsGroup, blocking privilege escalation) |
+| `helm-chart/`, `nodejs-helm-chart/` | Helm charts (templating a Pod and Service from values) |
 
 Network policy examples need a network plugin that enforces them, such as Calico or Cilium. Without one, the policies are accepted but have no effect.
 
 The observability examples need metrics-server for `kubectl top`. On Minikube, run `minikube addons enable metrics-server`.
+
+The Helm chart examples need `helm` installed. Install one with `helm install <release-name> examples/nodejs-helm-chart`, and remove it with `helm uninstall <release-name>`.
 
 ## Usage
 
