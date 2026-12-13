@@ -32,12 +32,18 @@ All examples are in the `examples` folder.
 | `observability/` | Monitoring, logging and tracing a Deployment (see its README for commands) |
 | `security-context/` | Security contexts (run as user and group, fsGroup, blocking privilege escalation) |
 | `helm-chart/`, `nodejs-helm-chart/` | Helm charts (templating a Pod and Service from values) |
+| `kustomize-app/` | Kustomize (a shared base with dev and staging overlays) |
+| `pdbs/` | Pod disruption budgets (`minAvailable` and `maxUnavailable`) |
 
 Network policy examples need a network plugin that enforces them, such as Calico or Cilium. Without one, the policies are accepted but have no effect.
 
 The observability examples need metrics-server for `kubectl top`. On Minikube, run `minikube addons enable metrics-server`.
 
 The Helm chart examples need `helm` installed. Install one with `helm install <release-name> examples/nodejs-helm-chart`, and remove it with `helm uninstall <release-name>`.
+
+The Kustomize example is applied with `-k` instead of `-f`. Each overlay deploys into its own namespace, so create it first: `kubectl create namespace dev`, then `kubectl apply -k examples/kustomize-app/overlays/dev`. To see the generated YAML without applying it, run `kubectl kustomize examples/kustomize-app/overlays/dev`.
+
+To see a pod disruption budget work, apply a Deployment and its PDB, then drain a node with `kubectl drain <node-name> --ignore-daemonsets`. The drain evicts pods only as far as the budget allows. Run `kubectl uncordon <node-name>` afterwards.
 
 ## Usage
 
