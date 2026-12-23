@@ -1,0 +1,13 @@
+apiVersion: example.com/v1
+kind: Backup
+metadata:
+  name: orders-db-nightly
+  namespace: default
+spec:
+  database: orders-db
+  schedule: "0 2 * * *"          # every night at 02:00
+  retentionDays: 14
+  storage:
+    type: s3
+    bucket: my-company-db-backups
+    credentialsSecret: s3-backup-creds
