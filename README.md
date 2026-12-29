@@ -25,7 +25,7 @@ All examples are in the `examples` folder.
 | `resource-management/` | Resource requests and limits for a pod |
 | `qos/` | Quality of Service classes (Guaranteed, Burstable and BestEffort) |
 | `limit-range/` | LimitRanges (default, minimum and maximum resources for containers, pods and PVCs in a namespace) |
-| `resource-quota/` | ResourceQuotas (namespace-wide caps on pods, CPU, memory, services and PVCs) |
+| `resource-quota/` | ResourceQuotas (caps on pods, CPU and memory for high-priority pods, and namespace-wide caps on services and PVCs) |
 | `priority-class/` | PriorityClasses (high and low priority pods, and preemption) |
 | `roles/` | Roles and access control |
 | `job/` | Jobs and CronJobs |

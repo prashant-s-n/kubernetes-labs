@@ -1,3 +1,6 @@
+# Applies only to pods that use the high-priority PriorityClass
+# (see examples/priority-class). A PriorityClass scope can only cover
+# pod resources: pod count, CPU and memory.
 apiVersion: v1
 kind: ResourceQuota
 metadata:
@@ -10,10 +13,19 @@ spec:
     requests.memory: 8Gi
     limits.cpu: "8"
     limits.memory: 16Gi
-    services: "5"
-    persistentvolumeclaims: "10"
   scopeSelector:
     matchExpressions:
       - operator: In
         scopeName: PriorityClass
         values: ["high-priority"]
+---
+# Object counts for the whole namespace (these cannot be scoped by priority)
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: team-object-quota
+  namespace: production
+spec:
+  hard:
+    services: "5"
+    persistentvolumeclaims: "10"
